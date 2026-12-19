@@ -18,13 +18,13 @@ jobs:
             libticables-dev libticalcs-dev libtifiles-dev libticonv-dev \
             libusb-1.0-0-dev libglib2.0-dev
       - name: Configure
-        run: cmake -S qt-native -B qt-native/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
       - name: Build
-        run: cmake --build qt-native/build
+        run: cmake --build build
       - name: Unit tests
-        run: ctest --test-dir qt-native/build --output-on-failure
+        run: ctest --test-dir build --output-on-failure
         env:
           QT_QPA_PLATFORM: offscreen
           WEBTILP_MOCK: "1"
       - name: App version
-        run: ./qt-native/build/webtlp-qt --version
+        run: ./build/webtlp-qt --version
