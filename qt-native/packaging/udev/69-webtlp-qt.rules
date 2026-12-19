@@ -1,0 +1,30 @@
+# WebTILP Qt — TI USB access for a non-root desktop user.
+#
+# Chrome WebUSB does not use these rules. libusb / libticables does.
+# TI-84 Plus CE DirectLink uses 0451:e008, the same ID as TI-84 Plus SE.
+#
+# Install:
+#   sudo cp 69-webtlp-qt.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#   then unplug and replug the cable
+# Optional: sudo usermod -aG plugdev "$USER" and log in again
+#
+# Confirm the calculator is on the bus before expecting Connect to work:
+#   lsusb | grep -iE '0451|Texas'
+
+ACTION!="add|bind|change", GOTO="webtlp_qt_end"
+SUBSYSTEM!="usb", GOTO="webtlp_qt_end"
+ENV{DEVTYPE}!="usb_device", GOTO="webtlp_qt_end"
+
+# SilverLink
+ATTR{idVendor}=="0451", ATTR{idProduct}=="e001", MODE="0666", GROUP="plugdev", TAG+="uaccess", ENV{ID_PDA}="1"
+# TI-84 Plus DirectLink
+ATTR{idVendor}=="0451", ATTR{idProduct}=="e003", MODE="0666", GROUP="plugdev", TAG+="uaccess", ENV{ID_PDA}="1"
+# TI-89 Titanium DirectLink
+ATTR{idVendor}=="0451", ATTR{idProduct}=="e004", MODE="0666", GROUP="plugdev", TAG+="uaccess", ENV{ID_PDA}="1"
+# TI-84 Plus SE / TI-84 Plus CE DirectLink
+ATTR{idVendor}=="0451", ATTR{idProduct}=="e008", MODE="0666", GROUP="plugdev", TAG+="uaccess", ENV{ID_PDA}="1"
+# TI-Nspire DirectLink
+ATTR{idVendor}=="0451", ATTR{idProduct}=="e012", MODE="0666", GROUP="plugdev", TAG+="uaccess", ENV{ID_PDA}="1"
+
+LABEL="webtlp_qt_end"

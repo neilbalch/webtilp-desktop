@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WebTILP
+GenericName=TI calculator link
+Comment=WebTILP-inspired TI link client (native USB via tilibs)
+Exec=webtlp-qt
+Icon=calculator
+Terminal=false
+Categories=Utility;Education;Qt;KDE;
+Keywords=TI;calculator;tilp;USB;
+StartupNotify=true

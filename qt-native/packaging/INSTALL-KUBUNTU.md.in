@@ -1,0 +1,124 @@
+# Install WebTILP Qt @VERSION@ on Kubuntu 26.04
+
+Native TI USB client. Bundled Qt and tilibs. No Electron and no WebUSB.
+
+The AppImage runs without installing. The install script is optional.
+It copies the app, adds a desktop launcher, and installs the udev rules.
+
+## Check the download
+
+```bash
+sha256sum -c @NAME@.AppImage.sha256
+sha256sum -c @NAME@.tar.gz.sha256
+sha256sum -c install-kubuntu.sh.sha256
+```
+
+## Run the AppImage without installing
+
+```bash
+chmod +x @NAME@.AppImage
+./@NAME@.AppImage
+```
+
+The window title is WebTILP. The footer shows WebTILP @VERSION@.
+`./@NAME@.AppImage --version` prints the same version.
+
+USB access still needs the udev rules. The install script installs them.
+To install only the rules, use the udev section below.
+
+## Install for the current user
+
+Put `install-kubuntu.sh` in the same folder as `@NAME@.tar.gz`, then:
+
+```bash
+chmod +x install-kubuntu.sh
+./install-kubuntu.sh --user
+```
+
+This installs to `~/.local/opt/webtlp-qt`, adds `~/.local/bin/webtlp-qt`,
+and adds a WebTILP launcher in the application menu. The script asks for
+sudo only to copy the udev rules.
+
+## Install for every user
+
+```bash
+./install-kubuntu.sh --system
+```
+
+This uses sudo and installs to `/opt/webtlp-qt`, `/usr/local/bin/webtlp-qt`,
+and `/usr/share/applications/org.webtlp.qt.desktop`.
+
+## Uninstall
+
+```bash
+./install-kubuntu.sh --uninstall
+./install-kubuntu.sh --system --uninstall
+```
+
+Uninstall removes the installed app, launcher, and the WebTILP udev
+rules. It does not delete calculator files in `~/Documents/WebTILP`.
+
+## udev only
+
+Close Chrome WebTILP and other tilp apps. Power the calculator on and
+plug in the DirectLink cable:
+
+```bash
+lsusb | grep -iE '0451|Texas'
+```
+
+TI-84 Plus CE DirectLink is usually `0451:e008`. If `lsusb` prints
+nothing, the app cannot open the calculator. That is not a udev problem.
+
+```bash
+sudo cp udev/69-webtlp-qt.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+Unplug and replug the cable. If the desktop session still denies access:
+
+```bash
+sudo usermod -aG plugdev "$USER"
+```
+
+Then log out and back in.
+
+## Run the tarball without installing
+
+```bash
+tar -xvf @NAME@.tar.gz
+cd @NAME@
+./run-webtlp-qt.sh
+```
+
+Defaults are xcb and software Qt Quick. Overrides: `WEBTILP_WAYLAND=1`
+and `WEBTILP_GL=1`.
+
+No cable: click Mock, or `WEBTILP_MOCK=1 ./run-webtlp-qt.sh`.
+
+## What this build does
+
+On a connected TI-84 Plus CE: Probe, Connect, directory list, send,
+receive, delete after confirm, screenshot, and a screen preview. The
+preview waits at least 4 seconds after each frame, and 1 second after
+the last key. A pending key goes out before the next capture. The
+preview is slower than 0.5 Hz. That gap is not a measured frame rate.
+
+The computer list has sort, Type, Up, Browse, an editable path, and
+Open. Top buttons are grouped. Remote keys use the CE layout. 2nd and
+ALPHA change the next key. 2nd then ALPHA sets alpha lock in the dialog.
+
+## Not in this release
+
+- CE OS download or recovery
+- TI-Nspire leave exam mode
+- 68k rename or attribute changes
+- The Zero firmware updater
+- Live serial backup for TI-82, TI-83, TI-85, or TI-86
+- Other calculator brands, WebUSB, and Electron
+
+Send OS and Receive OS stay greyed out on a TI-84 Plus CE.
+
+## License
+
+tilibs are GPLv2. Redistributing this binary requires a corresponding source offer.

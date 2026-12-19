@@ -1,0 +1,17 @@
+**/build/
+**/cmake-build-*/
+**/.cache/
+*.user
+*.autosave
+CMakeLists.txt.user
+.qt/
+.qmlcache/
+moc_*.cpp
+qrc_*.cpp
+*.o
+*.a
+*.so
+qt-native/packaging/dist/
+*.AppImage
+*.tar.gz
+!docs/**/*.md

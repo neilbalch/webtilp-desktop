@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config g++ \
+            qt6-base-dev qt6-declarative-dev \
+            libticables-dev libticalcs-dev libtifiles-dev libticonv-dev \
+            libusb-1.0-0-dev libglib2.0-dev
+      - name: Configure
+        run: cmake -S qt-native -B qt-native/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build qt-native/build
+      - name: Unit tests
+        run: ctest --test-dir qt-native/build --output-on-failure
+        env:
+          QT_QPA_PLATFORM: offscreen
+          WEBTILP_MOCK: "1"
+      - name: App version
+        run: ./qt-native/build/webtlp-qt --version
